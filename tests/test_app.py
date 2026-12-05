@@ -1,4 +1,4 @@
-"""Quelques tests pour vérifier les échanges et les erreurs, sans lancer le modèle."""
+
 import unittest
 from unittest.mock import patch
 import requests
