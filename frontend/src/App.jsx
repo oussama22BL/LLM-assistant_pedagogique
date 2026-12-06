@@ -8,6 +8,7 @@ export default function App() {
   const [level, setLevel] = useState('Débutant');
   const [mode, setMode] = useState('Expliquer');
   const [version, setVersion] = useState('v2');
+  const [language, setLanguage] = useState('Français');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -28,7 +29,7 @@ export default function App() {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: text, history, level, mode, version }),
+        body: JSON.stringify({ question: text, history, level, mode, version, language }),
         signal: AbortSignal.timeout(180000),
       });
       const data = await response.json();
@@ -59,6 +60,13 @@ export default function App() {
       <p className="warning">Les réponses peuvent contenir des erreurs et doivent être vérifiées. Ne saisissez aucune donnée sensible.</p>
 
       <div className="settings">
+        <label>Langue de réponse
+          <select value={language} onChange={e => setLanguage(e.target.value)} disabled={loading}>
+            <option value="Français">Français</option>
+            <option value="English">English</option>
+            <option value="العربية">العربية</option>
+          </select>
+        </label>
         <label>Niveau
           <select value={level} onChange={e => setLevel(e.target.value)} disabled={loading}>
             <option>Débutant</option><option>Intermédiaire</option>
@@ -80,7 +88,7 @@ export default function App() {
       <section className="chat" aria-label="Conversation" aria-live="polite" aria-busy={loading}>
         {messages.length === 0 && <p className="empty">Posez une question sur Python.<br />Exemple : Quelle est la différence entre une liste et un tuple ?</p>}
         {messages.map((message, index) => (
-          <div key={index} className={`message ${message.role}`}>
+          <div key={index} className={`message ${message.role}`} dir="auto">
             <strong>{message.role === 'user' ? 'Vous' : 'Assistant'}</strong>
             {message.role === 'assistant'
               ? <ReactMarkdown disallowedElements={['img']}>{message.content}</ReactMarkdown>

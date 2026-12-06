@@ -43,7 +43,10 @@ lancé et utiliser `npm run dev` dans `frontend`, puis ouvrir [le port 5173](htt
 | `frontend/src/App.jsx` | Afficher le formulaire, garder l'historique et envoyer les questions avec `fetch` |
 | `frontend/src/style.css` | Donner des couleurs et disposer les éléments |
 | `app.py` | Recevoir les données sur `/api/chat` et renvoyer la réponse |
-| `config/prompt.py` | Décrire le rôle du tuteur et les quatre modes |
+| `config/prompt.py` | Choisir le fichier de prompt selon la langue de l'interface |
+| `config/prompt_fr.py` | Instructions et modes pédagogiques en français |
+| `config/prompt_en.py` | Instructions et modes pédagogiques en anglais |
+| `config/prompt_ar.py` | Instructions et modes pédagogiques en arabe |
 | `config/settings.py` | Lire les paramètres facultatifs du fichier `.env` |
 | `utils/llm.py` | Limiter l'historique et appeler l'API d'Ollama avec `requests.post` |
 
@@ -54,6 +57,13 @@ Il n'y a pas de base de données, de compte utilisateur ou de sauvegarde des con
 
 1. Choisir le niveau débutant ou intermédiaire.
 2. Choisir expliquer, exemple, exercice ou correction.
+   Le sélecteur « Langue de réponse » permet de choisir français, anglais ou arabe.
+   Le changement s'applique aux prochaines réponses et ne traduit pas l'historique existant.
+   Python vérifie la langue avec `utils/language.py` avant d'appeler Ollama.
+   Si une autre langue est détectée avec suffisamment de confiance, il demande de
+   changer la sélection et de renvoyer la question. Le code seul et les textes très
+   courts sont laissés passer. La détection peut se tromper sur les textes ambigus
+   ou multilingues. Les trois prompts rappellent aussi cette règle au modèle.
 3. Saisir une question puis cliquer sur Envoyer. Pour une correction, fournir l'énoncé et sa tentative.
 4. Poser une question de suivi, par exemple « Reformule plus simplement ».
 5. Le bouton Réinitialiser efface la conversation. Le rechargement de la page aussi.
@@ -67,7 +77,9 @@ La page indique les erreurs de connexion ou de délai et conserve la question po
 - `useState` garde une valeur et permet de mettre à jour l'affichage React.
 - `sendQuestion` envoie la question, l'historique, le niveau et le mode au serveur.
 - `Question` décrit les données acceptées par FastAPI ; `Literal` limite les choix possibles.
-- `build_system_prompt` construit les instructions du tuteur. v1 est court, v2 ajoute une consigne par mode.
+- `build_system_prompt` choisit `prompt_fr.py`, `prompt_en.py` ou `prompt_ar.py`.
+  Chaque fichier contient sa fonction `build_prompt` et ses propres consignes.
+  v1 contient les règles générales, v2 ajoute une consigne pour le mode choisi.
 - `build_messages` place ces instructions en premier, puis les échanges précédents et la nouvelle question.
 - `ask_ollama` envoie ces messages au modèle et récupère le texte de sa réponse.
 - `try/except` en Python et `try/catch` en JavaScript permettent d'afficher les erreurs.

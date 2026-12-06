@@ -6,6 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from config.prompt import build_system_prompt
 from utils.llm import ask_ollama, build_messages
+from utils.language import language_notice
 
 app = FastAPI()
 
@@ -21,6 +22,7 @@ class Question(BaseModel):
     level: Literal["Débutant", "Intermédiaire"] = "Débutant"
     mode: Literal["Expliquer", "Donner un exemple", "Proposer un exercice", "Corriger"] = "Expliquer"
     version: Literal["v1", "v2"] = "v2"
+    language: Literal["Français", "English", "العربية"] = "Français"
 
 
 @app.post("/api/chat")
@@ -30,7 +32,10 @@ def chat(data: Question):
     history = [message.model_dump() for message in data.history]
     if len(history) % 2 or any(m["role"] != ("user" if i % 2 == 0 else "assistant") for i, m in enumerate(history)):
         raise HTTPException(400, "L'historique doit contenir des échanges complets.")
-    prompt = build_system_prompt(data.level, data.mode, data.version)
+    notice = language_notice(data.question, data.language)
+    if notice:
+        return {"answer": notice}
+    prompt = build_system_prompt(data.level, data.mode, data.version, data.language)
     messages = build_messages(prompt, history, data.question)
     try:
         answer = ask_ollama(messages)

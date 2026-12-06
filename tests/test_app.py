@@ -4,7 +4,9 @@ from unittest.mock import patch
 import requests
 from fastapi.testclient import TestClient
 from app import app
+from config.prompt import build_system_prompt
 from utils.llm import ask_ollama, build_messages
+from utils.language import language_notice, MESSAGES
 
 
 class AssistantTests(unittest.TestCase):
@@ -27,6 +29,56 @@ class AssistantTests(unittest.TestCase):
             response = self.client.post("/api/chat", json={"question": "Bonjour"})
         self.assertEqual(response.status_code, 503)
         self.assertEqual(response.json()["detail"], "Ollama est arrêté.")
+
+    def test_selected_language_reaches_system_prompt(self):
+        for language, expected in [("Français", "Langue de réponse : français"), ("English", "Response language: English"), ("العربية", "لغة الإجابة: العربية")]:
+            with self.subTest(language=language), patch("app.ask_ollama", return_value="Réponse") as model:
+                response = self.client.post("/api/chat", json={"question": "Une variable ?", "language": language})
+                self.assertEqual(response.status_code, 200)
+                self.assertIn(expected, model.call_args.args[0][0]["content"])
+
+    def test_modes_and_levels_in_each_language(self):
+        for language, level_text, correction_text in [
+            ("Français", "Intermédiaire", "Si elle est correcte"),
+            ("English", "Intermediate", "If it is correct"),
+            ("العربية", "متوسط", "إذا كانت صحيحة"),
+        ]:
+            with self.subTest(language=language):
+                for mode in ("Expliquer", "Donner un exemple", "Proposer un exercice", "Corriger"):
+                    simple = build_system_prompt("Intermédiaire", mode, "v1", language)
+                    detailed = build_system_prompt("Intermédiaire", mode, "v2", language)
+                    self.assertIn(level_text, detailed)
+                    self.assertNotEqual(simple, detailed)
+                self.assertIn(correction_text, build_system_prompt("Débutant", "Corriger", "v2", language))
+
+    def test_unsupported_language_is_rejected(self):
+        response = self.client.post("/api/chat", json={"question": "Une variable ?", "language": "Español"})
+        self.assertEqual(response.status_code, 422)
+
+    def test_language_mismatch_does_not_call_ollama(self):
+        for selected, question in [
+            ("Français", "What is a Python list?"),
+            ("English", "Comment créer une liste en Python ?"),
+            ("العربية", "What is a Python list?"),
+            ("Français", "كيف يمكنني إنشاء قائمة في لغة بايثون؟"),
+        ]:
+            with self.subTest(selected=selected), patch("app.ask_ollama") as model:
+                response = self.client.post("/api/chat", json={"question": question, "language": selected})
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json()["answer"], MESSAGES[selected])
+                model.assert_not_called()
+
+    def test_matching_language_and_code_are_allowed(self):
+        for selected, question in [
+            ("Français", "Comment créer une liste en Python ?"),
+            ("English", "What is a Python list?"),
+            ("العربية", "كيف يمكنني إنشاء قائمة في لغة بايثون؟"),
+            ("Français", "```python\nprint('Hello world')\n```"),
+            ("Français", "print('Hello world')"),
+            ("Français", "Python ?"),
+        ]:
+            with self.subTest(selected=selected):
+                self.assertIsNone(language_notice(question, selected))
 
     def test_empty_question_is_rejected(self):
         self.assertEqual(self.client.post("/api/chat", json={"question": "  "}).status_code, 400)
