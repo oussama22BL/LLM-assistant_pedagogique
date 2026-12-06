@@ -16,12 +16,15 @@ def build_messages(system, history, question):
 
 def ask_ollama(messages):
     try:
-        response = requests.post(
-            OLLAMA_HOST + "/api/chat",
-            json={"model": OLLAMA_MODEL, "messages": messages, "stream": False,
-                  "options": {"temperature": 0.2, "num_ctx": 4096, "num_predict": 500}},
-            timeout=OLLAMA_TIMEOUT,
-        )
+        # Ollama est local : ne pas envoyer la requête au proxy du système.
+        with requests.Session() as session:
+            session.trust_env = False
+            response = session.post(
+                OLLAMA_HOST + "/api/chat",
+                json={"model": OLLAMA_MODEL, "messages": messages, "stream": False,
+                      "options": {"temperature": 0.2, "num_ctx": 4096, "num_predict": 500}},
+                timeout=OLLAMA_TIMEOUT,
+            )
         if response.status_code == 404:
             raise ValueError(f"Modèle absent. Lancez : ollama pull {OLLAMA_MODEL}")
         if response.status_code == 429:
@@ -32,10 +35,33 @@ def ask_ollama(messages):
             raise ValueError("Le modèle n'a pas donné de réponse.")
         return content.strip()
     except requests.Timeout as exc:
-        raise ValueError("Le délai est dépassé. Réessayez avec une question plus courte.") from exc
+            raise ValueError("Le délai est dépassé. Réessayez avec une question plus courte.") from exc
     except requests.ConnectionError as exc:
-        raise ValueError("Connexion impossible. Vérifiez qu'Ollama est lancé avec ollama serve.") from exc
+            raise ValueError("Connexion impossible. Vérifiez qu'Ollama est lancé avec ollama serve.") from exc
+    except requests.HTTPError as exc:
+        statut = exc.response.status_code
+
+        print("Erreur HTTP reçue :", statut)
+        print("Réponse du service :", exc.response.text[:1000])
+
+        raise ValueError(
+            f"Ollama ou un intermédiaire a renvoyé une erreur HTTP {statut}. "
+            "Consultez le terminal Python."
+        ) from exc
+
+    except requests.exceptions.JSONDecodeError as exc:
+        print("Réponse non JSON :", response.text[:1000])
+
+        raise ValueError(
+            "Le service a renvoyé une réponse qui n'est pas du JSON."
+        ) from exc
+
     except requests.RequestException as exc:
-        raise ValueError("Erreur de communication avec Ollama. Réessayez.") from exc
+        print("Type d'erreur :", type(exc).__name__)
+        print("Détail :", str(exc))
+
+        raise ValueError(
+            "Erreur lors de l'appel à Ollama. Consultez le terminal Python."
+        ) from exc
     except (KeyError, TypeError) as exc:
         raise ValueError("La réponse d'Ollama est invalide.") from exc

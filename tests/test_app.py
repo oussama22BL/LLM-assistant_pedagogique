@@ -51,14 +51,25 @@ class AssistantTests(unittest.TestCase):
 
     def test_connection_and_timeout_errors(self):
         for error in (requests.ConnectionError(), requests.Timeout()):
-            with patch("utils.llm.requests.post", side_effect=error), self.assertRaises(ValueError):
+            with patch("utils.llm.requests.Session.post", side_effect=error), self.assertRaises(ValueError):
                 ask_ollama([])
 
     def test_missing_model_error(self):
-        with patch("utils.llm.requests.post") as post:
+        with patch("utils.llm.requests.Session.post") as post:
             post.return_value.status_code = 404
             with self.assertRaisesRegex(ValueError, "ollama pull"):
                 ask_ollama([])
+
+    def test_local_request_does_not_use_system_proxy(self):
+        def check_request(session, url, **kwargs):
+            self.assertFalse(session.trust_env)
+            response = requests.Response()
+            response.status_code = 200
+            response._content = b'{"message": {"content": "Bonjour"}}'
+            return response
+
+        with patch("utils.llm.requests.Session.post", autospec=True, side_effect=check_request):
+            self.assertEqual(ask_ollama([]), "Bonjour")
 
 
 if __name__ == "__main__":
