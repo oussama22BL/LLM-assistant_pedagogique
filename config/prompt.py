@@ -2,7 +2,7 @@
 from config import prompt_fr, prompt_en, prompt_ar
 
 
-def build_system_prompt(level="Débutant", mode="Expliquer", version="v2", language="Français"):
+def build_system_prompt(level="Débutant", mode="Expliquer", version="v1", language="Français"):
     prompts = {
         "Français": prompt_fr,
         "English": prompt_en,
