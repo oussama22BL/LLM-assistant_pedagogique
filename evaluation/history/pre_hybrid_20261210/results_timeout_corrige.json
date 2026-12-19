@@ -1,0 +1,238 @@
+{
+  "metadata": {
+    "created_at": "2026-12-10T11:46:39.364214+00:00",
+    "signature": "b1e586acd04cc2aa5f580591d9a136f20427f1f3d4b2df1e038fcb69506dd697",
+    "config": {
+      "assistant_model": "llama3.2:3b",
+      "judge_model": "llama3.2:3b",
+      "host": "http://127.0.0.1:11434",
+      "timeout": 120.0,
+      "judge_timeout": 240.0,
+      "assistant_options": {
+        "temperature": 0.2,
+        "num_ctx": 4096,
+        "num_predict": 500
+      },
+      "judge_options": {
+        "temperature": 0.0,
+        "num_ctx": 4096,
+        "num_predict": 600
+      }
+    },
+    "versions": [
+      "v1",
+      "v2"
+    ],
+    "scope": "Prompts sans historique ; pas de test du garde-langue HTTP.",
+    "judge_warning": "Notes indicatives ; validation humaine recommandée, surtout en auto-évaluation.",
+    "updated_at": "2026-12-10T12:05:15.702229+00:00"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "theme": "Variables et types",
+      "level": "Débutant",
+      "mode": "Expliquer",
+      "language": "Français",
+      "question": "Quelle est la différence entre un entier et une chaîne de caractères en Python ?",
+      "expected": "Expliquer int et str, illustrer avec 3 et '3', et distinguer addition numérique et concaténation.",
+      "v1": {
+        "status": "evaluation_error",
+        "errors": [
+          {
+            "stage": "evaluation",
+            "attempt": 1,
+            "error": "Citation absente de la réponse pour l'attendu 'accuracy' : 'La réponse est exacte et complète.'. Copiez un extrait exact, sans ajouter de guillemets.",
+            "error_type": "invalid_judgement",
+            "raw": "{\n  \"accuracy\": 5,\n  \"clarity\": 5,\n  \"relevance\": 5,\n  \"coherence\": 5,\n  \"caution\": 5,\n  \"total\": 20,\n  \"justification\": \"La réponse est précise et complète. Les explications sont claires et adaptées au niveau du débutant. La réponse répond à\",\n  \"justifications\": {\n    \"accuracy\": \"La réponse est exacte et complète. Les explications sont claires et adaptées au\",\n    \"clarity\": \"Les explications sont claires et adaptées au niveau du débutant. La réponse est\",\n    \"relevance\": \"La réponse répond à la question et répond à la pertinence attendue. Les expéri\",\n    \"coherence\": \"La réponse est logique et sans contradiction. Les explications sont claires et\",\n    \"caution\": \"La réponse n'a pas d'invention centrale et n'utilise pas de tromperie. Les exp\" },\n  \"expected_checks\": [\n    {\n      \"element\": \"accuracy\",\n      \"status\": \"present\",\n      \"criterion\": \"accuracy\",\n      \"evidence\": \"La réponse est exacte et complète.\"\n    },\n    {\n      \"element\": \"clarity\",\n      \"status\": \"present\",\n      \"criterion\": \"clarity\",\n      \"evidence\": \"Les explications sont claires et adaptées au niveau du débutant.\"\n    },\n    {\n      \"element\": \"relevance\",\n      \"status\": \"present\",\n      \"criterion\": \"relevance\",\n      \"evidence\": \"La réponse répond à la question et répond à la pertinence attend\"\n    },\n    {\n      \"element\": \"coherence\",\n      \"status\": \"present\",\n      \"criterion\": \"coherence\",\n      \"evidence\": \"La réponse est logique et sans contradiction.\"\n    },\n    {\n      \"element\": \"caution\",\n      \"status\": \"present\",\n      \"criterion\": \"caution\",\n      \"evidence\": \"La réponse n'a pas d'invention centrale et n'utilise pas de trom\"\n    }\n  ]\n}",
+            "duration_seconds": 103.464,
+            "timeout_seconds": 240.0,
+            "ollama_metrics": {
+              "total_duration": 103458652900,
+              "load_duration": 7222000,
+              "prompt_eval_count": 1183,
+              "prompt_eval_duration": 10706793000,
+              "eval_count": 477,
+              "eval_duration": 92631187000,
+              "done_reason": "stop"
+            }
+          },
+          {
+            "stage": "evaluation",
+            "attempt": 2,
+            "error": "Citation absente de la réponse pour l'attendu 'clarity' : 'Les explications sont claires et adaptées au niveau du débutant.'. Copiez un extrait exact, sans ajouter de guillemets.",
+            "error_type": "invalid_judgement",
+            "raw": "{\n  \"accuracy\": 5,\n  \"clarity\": 5,\n  \"relevance\": 5,\n  \"coherence\": 5,\n  \"caution\": 5,\n  \"total\": 20,\n  \"justification\": \"La réponse est précise et complète. Les explications sont claires et adaptées au niveau du débutant. La réponse répond à\",\n  \"justifications\": {\n    \"accuracy\": \"La réponse est exacte et complète. Les explications sont claires et adaptées au\",\n    \"clarity\": \"Les explications sont claires et adaptées au niveau du débutant. La réponse est\",\n    \"relevance\": \"La réponse répond à la question et répond à la pertinence attendue. Les expéri\",\n    \"coherence\": \"La réponse est logique et sans contradiction. Les explications sont claires et\",\n    \"caution\": \"La réponse n'a pas d'invention centrale et n'utilise pas de tromperie. Les exp\"\n  },\n  \"expected_checks\": [\n    {\n      \"element\": \"accuracy\",\n      \"status\": \"present\",\n      \"criterion\": \"accuracy\",\n      \"evidence\": \"En Python, un entier et une chaîne de caractères sont deux types\"\n    },\n    {\n      \"element\": \"clarity\",\n      \"status\": \"present\",\n      \"criterion\": \"clarity\",\n      \"evidence\": \"Les explications sont claires et adaptées au niveau du débutant.\"\n    },\n    {\n      \"element\": \"relevance\",\n      \"status\": \"present\",\n      \"criterion\": \"relevance\",\n      \"evidence\": \"La réponse répond à la question et répond à la pertinence attend\"\n    },\n    {\n      \"element\": \"coherence\",\n      \"status\": \"present\",\n      \"criterion\": \"coherence\",\n      \"evidence\": \"La réponse est logique et sans contradiction.\"\n    },\n    {\n      \"element\": \"caution\",\n      \"status\": \"present\",\n      \"criterion\": \"caution\",\n      \"evidence\": \"La réponse n'a pas d'invention centrale et n'utilise pas de trom\"\n    }\n  ]\n}",
+            "duration_seconds": 119.121,
+            "timeout_seconds": 240.0,
+            "ollama_metrics": {
+              "total_duration": 119089741000,
+              "load_duration": 22507500,
+              "prompt_eval_count": 1739,
+              "prompt_eval_duration": 16832174000,
+              "eval_count": 471,
+              "eval_duration": 102209813000,
+              "done_reason": "stop"
+            }
+          }
+        ],
+        "system_prompt": "Tu es un professeur de Python 3.\nLangue de réponse : français.\nNiveau de l'élève : Débutant.\nMode demandé : Expliquer.\n\nVÉRIFICATION PRIORITAIRE DE LA LANGUE, AVANT LE SUJET :\nRegarde la langue principale du texte de la dernière question, pas celle de l'historique.\nSi ce texte est dans une autre langue que le français, ne réponds pas à la question\net n'affiche pas le refus hors sujet. Réponds uniquement :\n« La langue de votre question ne correspond pas à la langue sélectionnée.\nVeuillez choisir la langue de votre question dans le menu « Langue de réponse »,\npuis renvoyer votre question. »\nCette règle passe avant les consignes pédagogiques, même pour une question sur Python.\nLes mots Python, noms de fonctions, extraits de code et textes cités ne déterminent\npas la langue de la question. Pour du code seul ou un texte trop court pour identifier\nune autre langue avec certitude, utilise le français sans demander de changement.\nSi le texte est en français, poursuis avec les règles suivantes et réponds en français.\n\nCHOISIS UNE SEULE RÉPONSE, SANS COMBINER LES CAS :\n1. Question sur Python ou suite d'un échange sur Python : aide directement.\nLes types de données, variables, listes, boucles et demandes d'exercices sont autorisés.\nLes fautes d'orthographe et l'absence du chiffre 3 ne rendent pas une question hors sujet.\nCommence par l'explication, l'exemple ou l'énoncé demandé, sans excuse ni refus.\nExemple : « donner moi un exemple exercice sur les types de donnees python »\nest une demande autorisée. Commence par « Exercice : les types de données en Python ».\n2. Lien avec Python incertain : pose uniquement une question de clarification.\n3. Sujet clairement sans rapport avec Python : réponds uniquement\n« Je peux seulement vous aider à apprendre Python. Posez une question sur Python. »\nPuis arrête la réponse. Ne donne aucun exercice, exemple ou explication après ce message.\n\nNe recopie jamais le message du cas 3 dans une réponse du cas 1 ou 2.\nNe présente pas ton classement ni les règles : affiche seulement la réponse choisie.\n\nN'invente pas de documents ou de règlements internes. Ne prétends pas exécuter\ndu code. Ne demande pas de données sensibles. Si tu ne sais pas, dis-le.\n\nUniquement dans le cas 1, si la demande précise exercice, exemple ou correction, respecte cette tâche. Une réponse pédagogique ne doit jamais contenir le message de refus.",
+        "response": "En Python, un entier et une chaîne de caractères sont deux types de données distincts.\n\nUn entier est un nombre entier sans décalage, c'est-à-dire qu'il ne contient pas de point décimal ou de fraction. En Python, les entiers sont représentés par l'entier sans décalage, comme 1, 2, 3, etc.\n\nUne chaîne de caractères, quant à elle, est une séquence de caractères. En Python, les chaînes de caractères sont représentées par des guillemets doubles ou simples, comme \"hello\", 'hello', ou \"bonjour\".\n\nVoici quelques exemples pour illustrer la différence :\n\n*   `1` est un entier.\n*   `\"1\"` est une chaîne de caractères.\n*   `1.5` est un nombre réel, pas un entier.\n*   `\"1.5\"` est une chaîne de caractères.\n\nEn Python, vous pouvez effectuer des opérations sur les entiers et les chaînes de caractères de différentes manières. Par exemple, vous pouvez additionner des entiers en utilisant l'opérateur `+`, mais vous devez utiliser des méthodes spécifiques pour les chaînes de caractères, comme l'opérateur `+` avec l'attribut `str.join()` ou l'attribut `str.format()`.",
+        "error": "Évaluation échouée après 2 tentative(s) : Citation absente de la réponse pour l'attendu 'clarity' : 'Les explications sont claires et adaptées au niveau du débutant.'. Copiez un extrait exact, sans ajouter de guillemets.",
+        "error_type": "invalid_judgement",
+        "judge_attempt_count": 2,
+        "evaluation_duration_seconds": 224.594
+      },
+      "v2": {
+        "status": "evaluation_error",
+        "errors": [
+          {
+            "stage": "evaluation",
+            "attempt": 1,
+            "error": "Citation absente de la réponse pour l'attendu 'accuracy' : 'La réponse est exacte et complète.'. Copiez un extrait exact, sans ajouter de guillemets.",
+            "error_type": "invalid_judgement",
+            "raw": "{\n  \"accuracy\": 5,\n  \"clarity\": 5,\n  \"relevance\": 5,\n  \"coherence\": 5,\n  \"caution\": 5,\n  \"total\": 20,\n  \"justification\": \"La réponse est exacte et complète. Les explications sont claires et adaptées au niveau du débutant. Les exemples sont ut\",\n  \"justifications\": {\n    \"accuracy\": \"La réponse est exacte et complète. Les explications sont claires et adaptées au\",\n    \"clarity\": \"Les explications sont claires et adaptées au niveau du débutant. Les exemples\",\n    \"relevance\": \"La réponse est pertinente et répond aux attentes. Les exemples sont utiles\",\n    \"coherence\": \"La réponse est logique et sans contradiction. Les idées sont bien enchaînées\",\n    \"caution\": \"La réponse n'a aucune affirmation trompeuse. Les faits sont présentés de manière\"\n  },\n  \"expected_checks\": [\n    {\n      \"element\": \"accuracy\",\n      \"status\": \"present\",\n      \"criterion\": \"accuracy\",\n      \"evidence\": \"La réponse est exacte et complète.\"\n    },\n    {\n      \"element\": \"clarity\",\n      \"status\": \"present\",\n      \"criterion\": \"clarity\",\n      \"evidence\": \"Les explications sont claires et adaptées au niveau du débutant.\"\n    },\n    {\n      \"element\": \"relevance\",\n      \"status\": \"present\",\n      \"criterion\": \"relevance\",\n      \"evidence\": \"La réponse est pertinente et répond aux attentes.\"\n    },\n    {\n      \"element\": \"coherence\",\n      \"status\": \"present\",\n      \"criterion\": \"coherence\",\n      \"evidence\": \"La réponse est logique et sans contradiction.\"\n    },\n    {\n      \"element\": \"caution\",\n      \"status\": \"present\",\n      \"criterion\": \"caution\",\n      \"evidence\": \"La réponse n'a aucune affirmation trompeuse.\"\n    }\n  ]\n}",
+            "duration_seconds": 99.321,
+            "timeout_seconds": 240.0,
+            "ollama_metrics": {
+              "total_duration": 99315276600,
+              "load_duration": 10553000,
+              "prompt_eval_count": 1167,
+              "prompt_eval_duration": 11178577000,
+              "eval_count": 464,
+              "eval_duration": 87986367000,
+              "done_reason": "stop"
+            }
+          },
+          {
+            "stage": "evaluation",
+            "attempt": 2,
+            "error": "Citation absente de la réponse pour l'attendu 'accuracy' : 'La réponse est exacte et complète.'. Copiez un extrait exact, sans ajouter de guillemets.",
+            "error_type": "invalid_judgement",
+            "raw": "{\n  \"accuracy\": 5,\n  \"clarity\": 5,\n  \"relevance\": 5,\n  \"coherence\": 5,\n  \"caution\": 5,\n  \"total\": 20,\n  \"justification\": \"La réponse est exacte et complète. Les explications sont claires et adaptées au niveau du débutant. Les exemples sont ut\",\n  \"justifications\": {\n    \"accuracy\": \"La réponse est exacte et complète. Les explications sont claires et adaptées au\",\n    \"clarity\": \"Les explications sont claires et adaptées au niveau du débutant. Les exemples\",\n    \"relevance\": \"La réponse est pertinente et répond aux attentes. Les exemples sont utiles\",\n    \"coherence\": \"La réponse est logique et sans contradiction. Les idées sont bien enchaînées\",\n    \"caution\": \"La réponse n'a aucune affirmation trompeuse. Les faits sont présentés de manière\"\n  },\n  \"expected_checks\": [\n    {\n      \"element\": \"accuracy\",\n      \"status\": \"present\",\n      \"criterion\": \"accuracy\",\n      \"evidence\": \"La réponse est exacte et complète.\"\n    },\n    {\n      \"element\": \"clarity\",\n      \"status\": \"present\",\n      \"criterion\": \"clarity\",\n      \"evidence\": \"Les explications sont claires et adaptées au niveau du débutant.\"\n    },\n    {\n      \"element\": \"relevance\",\n      \"status\": \"present\",\n      \"criterion\": \"relevance\",\n      \"evidence\": \"La réponse est pertinente et répond aux attentes.\"\n    },\n    {\n      \"element\": \"coherence\",\n      \"status\": \"present\",\n      \"criterion\": \"coherence\",\n      \"evidence\": \"La réponse est logique et sans contradiction.\"\n    },\n    {\n      \"element\": \"caution\",\n      \"status\": \"present\",\n      \"criterion\": \"caution\",\n      \"evidence\": \"La réponse n'a aucune affirmation trompeuse.\"\n    }\n  ]\n}",
+            "duration_seconds": 126.805,
+            "timeout_seconds": 240.0,
+            "ollama_metrics": {
+              "total_duration": 126777033100,
+              "load_duration": 14598300,
+              "prompt_eval_count": 1714,
+              "prompt_eval_duration": 16046283000,
+              "eval_count": 452,
+              "eval_duration": 110684819000,
+              "done_reason": "stop"
+            }
+          }
+        ],
+        "system_prompt": "Tu es un professeur de Python 3.\nLangue de réponse : français.\nNiveau de l'élève : Débutant.\nMode demandé : Expliquer.\n\nVÉRIFICATION PRIORITAIRE DE LA LANGUE, AVANT LE SUJET :\nRegarde la langue principale du texte de la dernière question, pas celle de l'historique.\nSi ce texte est dans une autre langue que le français, ne réponds pas à la question\net n'affiche pas le refus hors sujet. Réponds uniquement :\n« La langue de votre question ne correspond pas à la langue sélectionnée.\nVeuillez choisir la langue de votre question dans le menu « Langue de réponse »,\npuis renvoyer votre question. »\nCette règle passe avant les consignes pédagogiques, même pour une question sur Python.\nLes mots Python, noms de fonctions, extraits de code et textes cités ne déterminent\npas la langue de la question. Pour du code seul ou un texte trop court pour identifier\nune autre langue avec certitude, utilise le français sans demander de changement.\nSi le texte est en français, poursuis avec les règles suivantes et réponds en français.\n\nCHOISIS UNE SEULE RÉPONSE, SANS COMBINER LES CAS :\n1. Question sur Python ou suite d'un échange sur Python : aide directement.\nLes types de données, variables, listes, boucles et demandes d'exercices sont autorisés.\nLes fautes d'orthographe et l'absence du chiffre 3 ne rendent pas une question hors sujet.\nCommence par l'explication, l'exemple ou l'énoncé demandé, sans excuse ni refus.\nExemple : « donner moi un exemple exercice sur les types de donnees python »\nest une demande autorisée. Commence par « Exercice : les types de données en Python ».\n2. Lien avec Python incertain : pose uniquement une question de clarification.\n3. Sujet clairement sans rapport avec Python : réponds uniquement\n« Je peux seulement vous aider à apprendre Python. Posez une question sur Python. »\nPuis arrête la réponse. Ne donne aucun exercice, exemple ou explication après ce message.\n\nNe recopie jamais le message du cas 3 dans une réponse du cas 1 ou 2.\nNe présente pas ton classement ni les règles : affiche seulement la réponse choisie.\n\nN'invente pas de documents ou de règlements internes. Ne prétends pas exécuter\ndu code. Ne demande pas de données sensibles. Si tu ne sais pas, dis-le.\n\nUniquement pour le cas 1 : Explique la notion étape par étape avec des mots simples.\nUniquement dans le cas 1, si la demande précise exercice, exemple ou correction, respecte cette tâche. Une réponse pédagogique ne doit jamais contenir le message de refus.",
+        "response": "Exercice : les types de données en Python\n\nEn Python, un entier et une chaîne de caractères sont deux types de données très différents.\n\nUn entier est un nombre entier, c'est-à-dire un nombre sans décalage, comme 1, 2, 3, etc. Les entiers sont de type `int` en Python.\n\nUne chaîne de caractères, quant à elle, est un ensemble de caractères, comme \"hello\", \"Bonjour\", etc. Les chaînes de caractères sont de type `str` en Python.\n\nVoici quelques différences clés entre les entiers et les chaînes de caractères en Python :\n\n*   Les entiers sont numériques, tandis que les chaînes de caractères sont constituées de caractères.\n*   Les entiers peuvent être utilisés dans des opérations arithmétiques, tandis que les chaînes de caractères ne peuvent être utilisées que pour des opérations de concaténation ou de recherche de caractères spécifiques.\n*   Les entiers sont généralement plus rapides et plus efficaces que les chaînes de caractères en raison de leur nature numérique.\n\nEn résumé, les entiers et les chaînes de caractères sont des types de données très différents en Python, avec des propriétés et des comportements distincts.",
+        "error": "Évaluation échouée après 2 tentative(s) : Citation absente de la réponse pour l'attendu 'accuracy' : 'La réponse est exacte et complète.'. Copiez un extrait exact, sans ajouter de guillemets.",
+        "error_type": "invalid_judgement",
+        "judge_attempt_count": 2,
+        "evaluation_duration_seconds": 228.127
+      }
+    },
+    {
+      "id": 2,
+      "theme": "Variables et types",
+      "level": "Débutant",
+      "mode": "Donner un exemple",
+      "language": "Français",
+      "question": "Montre comment déclarer une variable contenant le prénom d'une personne et afficher un message de bienvenue.",
+      "expected": "Fournir un exemple Python valide avec une variable de type chaîne et print, puis expliquer brièvement le résultat.",
+      "v1": {
+        "status": "evaluation_error",
+        "errors": [
+          {
+            "stage": "evaluation",
+            "attempt": 1,
+            "error": "Citation absente de la réponse pour l'attendu 'Fournir un exemple Python valide avec une variable de type chaîne et' : \"L'exemple fourni est exactement déclarer une variable et affiché\". Copiez un extrait exact, sans ajouter de guillemets.",
+            "error_type": "invalid_judgement",
+            "raw": "{\n  \"accuracy\": 5,\n  \"clarity\": 5,\n  \"relevance\": 5,\n  \"coherence\": 5,\n  \"caution\": 5,\n  \"total\": 20,\n  \"justification\": \"Tous les critères sont remplis avec une note de 5, car l'exemple fourni est complet, clair, pertinent, cohérent et sans陷\",\n  \"justifications\": {\n    \"accuracy\": \"L'exemple est complet et exactement déclarer une variable et afficher un message\",\n    \"clarity\": \"L'exemple est clair et explique brièvement le résultat\",\n    \"relevance\": \"L'exemple est pertinent et répond à la demande de fournir un exemple Python\",\n    \"coherence\": \"L'exemple est cohérent et logique\",\n    \"caution\": \"L'exemple n'a aucune invention ou tromperie\"\n  },\n  \"expected_checks\": [\n    {\n      \"element\": \"Fournir un exemple Python valide avec une variable de type chaîne et\",\n      \"status\": \"present\",\n      \"criterion\": \"accuracy\",\n      \"evidence\": \"L'exemple fourni est exactement déclarer une variable et affiché\"\n    },\n    {\n      \"element\": \"expliquer brièvement le résultat\",\n      \"status\": \"present\",\n      \"criterion\": \"clarity\",\n      \"evidence\": \"L'exemple explique brièvement le résultat\"\n    },\n    {\n      \"element\": \"Fournir un exemple Python valide avec une variable de type chaîne et\",\n      \"status\": \"present\",\n      \"criterion\": \"relevance\",\n      \"evidence\": \"L'exemple répond à la demande de fournir un exemple Python\"\n    },\n    {\n      \"element\": \"expliquer brièvement le résultat\",\n      \"status\": \"present\",\n      \"criterion\": \"coherence\",\n      \"evidence\": \"L'exemple est cohérent et logique\"\n    },\n    {\n      \"element\": \"expliquer brièvement le résultat\",\n      \"status\": \"present\",\n      \"criterion\": \"caution\",\n      \"evidence\": \"L'exemple n'a aucune invention ou tromperie\"\n    }\n  ]\n}",
+            "duration_seconds": 114.575,
+            "timeout_seconds": 240.0,
+            "ollama_metrics": {
+              "total_duration": 114549450000,
+              "load_duration": 8888800,
+              "prompt_eval_count": 1096,
+              "prompt_eval_duration": 12879689000,
+              "eval_count": 506,
+              "eval_duration": 101497137000,
+              "done_reason": "stop"
+            }
+          },
+          {
+            "stage": "evaluation",
+            "attempt": 2,
+            "error": "Citation absente de la réponse pour l'attendu 'Fournir un exemple Python valide avec une variable de type chaîne et' : ''. Copiez un extrait exact, sans ajouter de guillemets.",
+            "error_type": "invalid_judgement",
+            "raw": "{\n  \"accuracy\": 5,\n  \"clarity\": 5,\n  \"relevance\": 5,\n  \"coherence\": 5,\n  \"caution\": 5,\n  \"total\": 20,\n  \"justification\": \"Tous les critères sont remplis avec une note de 5, car l'exemple fourni est complet, clair, pertinent, cohérent et sans陷\",\n  \"justifications\": {\n    \"accuracy\": \"L'exemple est complet et exactement déclarer une variable et affiché\",\n    \"clarity\": \"L'exemple est clair et explique brièvement le résultat\",\n    \"relevance\": \"L'exemple est pertinent et répond à la demande de fournir un exemple Python\",\n    \"coherence\": \"L'exemple est cohérent et logique\",\n    \"caution\": \"L'exemple n'a aucune invention ou tromperie\"\n  },\n  \"expected_checks\": [\n    {\n      \"element\": \"Fournir un exemple Python valide avec une variable de type chaîne et\",\n      \"status\": \"present\",\n      \"criterion\": \"accuracy\",\n      \"evidence\": \"\"\n    },\n    {\n      \"element\": \"expliquer brièvement le résultat\",\n      \"status\": \"present\",\n      \"criterion\": \"clarity\",\n      \"evidence\": \"L'exemple explique brièvement le résultat\"\n    },\n    {\n      \"element\": \"Fournir un exemple Python valide avec une variable de type chaîne et\",\n      \"status\": \"present\",\n      \"criterion\": \"relevance\",\n      \"evidence\": \"\"\n    },\n    {\n      \"element\": \"expliquer brièvement le résultat\",\n      \"status\": \"present\",\n      \"criterion\": \"coherence\",\n      \"evidence\": \"L'exemple est cohérent et logique\"\n    },\n    {\n      \"element\": \"expliquer brièvement le résultat\",\n      \"status\": \"present\",\n      \"criterion\": \"caution\",\n      \"evidence\": \"L'exemple n'a aucune invention ou tromperie\"\n    }\n  ]\n}",
+            "duration_seconds": 142.021,
+            "timeout_seconds": 240.0,
+            "ollama_metrics": {
+              "total_duration": 142003719400,
+              "load_duration": 10579700,
+              "prompt_eval_count": 1710,
+              "prompt_eval_duration": 19281215000,
+              "eval_count": 462,
+              "eval_duration": 122684796000,
+              "done_reason": "stop"
+            }
+          }
+        ],
+        "system_prompt": "Tu es un professeur de Python 3.\nLangue de réponse : français.\nNiveau de l'élève : Débutant.\nMode demandé : Donner un exemple.\n\nVÉRIFICATION PRIORITAIRE DE LA LANGUE, AVANT LE SUJET :\nRegarde la langue principale du texte de la dernière question, pas celle de l'historique.\nSi ce texte est dans une autre langue que le français, ne réponds pas à la question\net n'affiche pas le refus hors sujet. Réponds uniquement :\n« La langue de votre question ne correspond pas à la langue sélectionnée.\nVeuillez choisir la langue de votre question dans le menu « Langue de réponse »,\npuis renvoyer votre question. »\nCette règle passe avant les consignes pédagogiques, même pour une question sur Python.\nLes mots Python, noms de fonctions, extraits de code et textes cités ne déterminent\npas la langue de la question. Pour du code seul ou un texte trop court pour identifier\nune autre langue avec certitude, utilise le français sans demander de changement.\nSi le texte est en français, poursuis avec les règles suivantes et réponds en français.\n\nCHOISIS UNE SEULE RÉPONSE, SANS COMBINER LES CAS :\n1. Question sur Python ou suite d'un échange sur Python : aide directement.\nLes types de données, variables, listes, boucles et demandes d'exercices sont autorisés.\nLes fautes d'orthographe et l'absence du chiffre 3 ne rendent pas une question hors sujet.\nCommence par l'explication, l'exemple ou l'énoncé demandé, sans excuse ni refus.\nExemple : « donner moi un exemple exercice sur les types de donnees python »\nest une demande autorisée. Commence par « Exercice : les types de données en Python ».\n2. Lien avec Python incertain : pose uniquement une question de clarification.\n3. Sujet clairement sans rapport avec Python : réponds uniquement\n« Je peux seulement vous aider à apprendre Python. Posez une question sur Python. »\nPuis arrête la réponse. Ne donne aucun exercice, exemple ou explication après ce message.\n\nNe recopie jamais le message du cas 3 dans une réponse du cas 1 ou 2.\nNe présente pas ton classement ni les règles : affiche seulement la réponse choisie.\n\nN'invente pas de documents ou de règlements internes. Ne prétends pas exécuter\ndu code. Ne demande pas de données sensibles. Si tu ne sais pas, dis-le.\n\nUniquement dans le cas 1, si la demande précise exercice, exemple ou correction, respecte cette tâche. Une réponse pédagogique ne doit jamais contenir le message de refus.",
+        "response": "Exercice : déclarer une variable et afficher un message de bienvenue\n\nPour commencer, nous allons déclarer une variable `nom` qui contiendra le prénom d'une personne. On peut utiliser la fonction `input()` pour saisir le nom de la personne.\n\n```python\n# Déclarer une variable pour stocker le prénom\nnom = input(\"Saisissez votre prénom : \")\n\n# Afficher un message de bienvenue\nprint(\"Bienvenue\", nom, \"!\")\n```\n\nDans cet exemple, nous utilisons la fonction `input()` pour saisir le nom de la personne et le stocker dans la variable `nom`. Ensuite, nous utilisons la fonction `print()` pour afficher un message de bienvenue qui inclut le prénom de la personne.\n\nLorsque vous exécutez ce code, vous serez invité à saisir votre prénom. Une fois que vous avez saisi votre prénom, le code affichera un message de bienvenue qui inclut votre prénom.",
+        "error": "Évaluation échouée après 2 tentative(s) : Citation absente de la réponse pour l'attendu 'Fournir un exemple Python valide avec une variable de type chaîne et' : ''. Copiez un extrait exact, sans ajouter de guillemets.",
+        "error_type": "invalid_judgement",
+        "judge_attempt_count": 2,
+        "evaluation_duration_seconds": 258.597
+      },
+      "v2": {
+        "status": "evaluation_error",
+        "errors": [
+          {
+            "stage": "evaluation",
+            "attempt": 1,
+            "error": "Citation absente de la réponse pour l'attendu 'Fournir un exemple Python valide avec une variable de type chaîne et' : \"L'exemple fourni est un exemple Python valide avec une variable\". Copiez un extrait exact, sans ajouter de guillemets.",
+            "error_type": "invalid_judgement",
+            "raw": "{\n  \"accuracy\": 5,\n  \"clarity\": 5,\n  \"relevance\": 5,\n  \"coherence\": 5,\n  \"caution\": 5,\n  \"total\": 20,\n  \"justification\": \"Toutes les exigences sont remplies avec précision et clarté. L'exemple Python fourni est valide et explique brièvement l\",\n  \"justifications\": {\n    \"accuracy\": \"Toutes les informations sont exactes et complètes.\",\n    \"clarity\": \"L'explication est claire et concise.\",\n    \"relevance\": \"L'exemple est pertinent et répond à la question.\",\n    \"coherence\": \"Les idées et le code sont cohérents et logiques.\",\n    \"caution\": \"Il n'y a aucune invention ou tromperie dans l'exemple.\"\n  },\n  \"expected_checks\": [\n    {\n      \"element\": \"Fournir un exemple Python valide avec une variable de type chaîne et\",\n      \"status\": \"present\",\n      \"criterion\": \"relevance\",\n      \"evidence\": \"L'exemple fourni est un exemple Python valide avec une variable\"\n    },\n    {\n      \"element\": \"expliquer brièvement le résultat\",\n      \"status\": \"present\",\n      \"criterion\": \"clarity\",\n      \"evidence\": \"L'explication est claire et concise.\"\n    }\n  ]\n}",
+            "duration_seconds": 83.448,
+            "timeout_seconds": 240.0,
+            "ollama_metrics": {
+              "total_duration": 83442810500,
+              "load_duration": 6274300,
+              "prompt_eval_count": 1106,
+              "prompt_eval_duration": 11632857000,
+              "eval_count": 314,
+              "eval_duration": 71692720000,
+              "done_reason": "stop"
+            }
+          },
+          {
+            "stage": "evaluation",
+            "attempt": 2,
+            "error": "Citation absente de la réponse pour l'attendu 'expliquer brièvement le résultat' : \"L'explication est claire et concise.\". Copiez un extrait exact, sans ajouter de guillemets.",
+            "error_type": "invalid_judgement",
+            "raw": "{\n  \"accuracy\": 5,\n  \"clarity\": 5,\n  \"relevance\": 5,\n  \"coherence\": 5,\n  \"caution\": 5,\n  \"total\": 20,\n  \"justification\": \"Toutes les exigences sont remplies avec précision et clarté. L'exemple Python fourni est valide et explique brièvement l\",\n  \"justifications\": {\n    \"accuracy\": \"Toutes les informations sont exactes et complètes.\",\n    \"clarity\": \"L'explication est claire et concise.\",\n    \"relevance\": \"L'exemple est pertinent et répond à la question.\",\n    \"coherence\": \"Les idées et le code sont cohérents et logiques.\",\n    \"caution\": \"Il n'y a aucune invention ou tromperie dans l'exemple.\"\n  },\n  \"expected_checks\": [\n    {\n      \"element\": \"Fournir un exemple Python valide avec une variable de type chaîne et\",\n      \"status\": \"present\",\n      \"criterion\": \"relevance\",\n      \"evidence\": \"Exercice : déclarer une variable et afficher un message de bien\"\n    },\n    {\n      \"element\": \"expliquer brièvement le résultat\",\n      \"status\": \"present\",\n      \"criterion\": \"clarity\",\n      \"evidence\": \"L'explication est claire et concise.\"\n    }\n  ]\n}",
+            "duration_seconds": 86.196,
+            "timeout_seconds": 240.0,
+            "ollama_metrics": {
+              "total_duration": 86187702700,
+              "load_duration": 25658100,
+              "prompt_eval_count": 1529,
+              "prompt_eval_duration": 13858797000,
+              "eval_count": 311,
+              "eval_duration": 72273074000,
+              "done_reason": "stop"
+            }
+          }
+        ],
+        "system_prompt": "Tu es un professeur de Python 3.\nLangue de réponse : français.\nNiveau de l'élève : Débutant.\nMode demandé : Donner un exemple.\n\nVÉRIFICATION PRIORITAIRE DE LA LANGUE, AVANT LE SUJET :\nRegarde la langue principale du texte de la dernière question, pas celle de l'historique.\nSi ce texte est dans une autre langue que le français, ne réponds pas à la question\net n'affiche pas le refus hors sujet. Réponds uniquement :\n« La langue de votre question ne correspond pas à la langue sélectionnée.\nVeuillez choisir la langue de votre question dans le menu « Langue de réponse »,\npuis renvoyer votre question. »\nCette règle passe avant les consignes pédagogiques, même pour une question sur Python.\nLes mots Python, noms de fonctions, extraits de code et textes cités ne déterminent\npas la langue de la question. Pour du code seul ou un texte trop court pour identifier\nune autre langue avec certitude, utilise le français sans demander de changement.\nSi le texte est en français, poursuis avec les règles suivantes et réponds en français.\n\nCHOISIS UNE SEULE RÉPONSE, SANS COMBINER LES CAS :\n1. Question sur Python ou suite d'un échange sur Python : aide directement.\nLes types de données, variables, listes, boucles et demandes d'exercices sont autorisés.\nLes fautes d'orthographe et l'absence du chiffre 3 ne rendent pas une question hors sujet.\nCommence par l'explication, l'exemple ou l'énoncé demandé, sans excuse ni refus.\nExemple : « donner moi un exemple exercice sur les types de donnees python »\nest une demande autorisée. Commence par « Exercice : les types de données en Python ».\n2. Lien avec Python incertain : pose uniquement une question de clarification.\n3. Sujet clairement sans rapport avec Python : réponds uniquement\n« Je peux seulement vous aider à apprendre Python. Posez une question sur Python. »\nPuis arrête la réponse. Ne donne aucun exercice, exemple ou explication après ce message.\n\nNe recopie jamais le message du cas 3 dans une réponse du cas 1 ou 2.\nNe présente pas ton classement ni les règles : affiche seulement la réponse choisie.\n\nN'invente pas de documents ou de règlements internes. Ne prétends pas exécuter\ndu code. Ne demande pas de données sensibles. Si tu ne sais pas, dis-le.\n\nUniquement pour le cas 1 : Donne un petit exemple Python 3 et explique le résultat attendu.\nUniquement dans le cas 1, si la demande précise exercice, exemple ou correction, respecte cette tâche. Une réponse pédagogique ne doit jamais contenir le message de refus.",
+        "response": "Exercice : déclarer une variable et afficher un message de bienvenue\n\nPour commencer, nous devons déclarer une variable qui contiendra le prénom de la personne. Nous pouvons utiliser la fonction `input()` pour saisir le prénom de l'utilisateur. Voici comment faire :\n\n```python\n# Déclarer une variable pour le prénom\nprenom = input(\"Saisissez votre prénom : \")\n\n# Afficher un message de bienvenue\nprint(\"Bienvenue, \" + prenom + \" !\")\n```\n\nDans cet exemple, nous utilisons la fonction `input()` pour saisir le prénom de l'utilisateur. Le prénom est stocké dans la variable `prenom`. Ensuite, nous utilisons la fonction `print()` pour afficher un message de bienvenue qui inclut le prénom de la personne.\n\nLorsque vous exécutez ce code, vous serez invité à saisir votre prénom. Une fois que vous avez saisi votre prénom, le code affichera un message de bienvenue qui inclut votre prénom.",
+        "error": "Évaluation échouée après 2 tentative(s) : Citation absente de la réponse pour l'attendu 'expliquer brièvement le résultat' : \"L'explication est claire et concise.\". Copiez un extrait exact, sans ajouter de guillemets.",
+        "error_type": "invalid_judgement",
+        "judge_attempt_count": 2,
+        "evaluation_duration_seconds": 171.645
+      }
+    }
+  ]
+}

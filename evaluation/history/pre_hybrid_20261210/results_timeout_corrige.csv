@@ -1,0 +1,60 @@
+﻿id,theme,level,mode,language,question,expected,version,response,status,accuracy,clarity,relevance,coherence,caution,total,accuracy_justification,clarity_justification,relevance_justification,coherence_justification,caution_justification,justification,error
+1,Variables et types,Débutant,Expliquer,Français,Quelle est la différence entre un entier et une chaîne de caractères en Python ?,"Expliquer int et str, illustrer avec 3 et '3', et distinguer addition numérique et concaténation.",v1,"En Python, un entier et une chaîne de caractères sont deux types de données distincts.
+
+Un entier est un nombre entier sans décalage, c'est-à-dire qu'il ne contient pas de point décimal ou de fraction. En Python, les entiers sont représentés par l'entier sans décalage, comme 1, 2, 3, etc.
+
+Une chaîne de caractères, quant à elle, est une séquence de caractères. En Python, les chaînes de caractères sont représentées par des guillemets doubles ou simples, comme ""hello"", 'hello', ou ""bonjour"".
+
+Voici quelques exemples pour illustrer la différence :
+
+*   `1` est un entier.
+*   `""1""` est une chaîne de caractères.
+*   `1.5` est un nombre réel, pas un entier.
+*   `""1.5""` est une chaîne de caractères.
+
+En Python, vous pouvez effectuer des opérations sur les entiers et les chaînes de caractères de différentes manières. Par exemple, vous pouvez additionner des entiers en utilisant l'opérateur `+`, mais vous devez utiliser des méthodes spécifiques pour les chaînes de caractères, comme l'opérateur `+` avec l'attribut `str.join()` ou l'attribut `str.format()`.",evaluation_error,,,,,,,,,,,,,"Évaluation échouée après 2 tentative(s) : Citation absente de la réponse pour l'attendu 'clarity' : 'Les explications sont claires et adaptées au niveau du débutant.'. Copiez un extrait exact, sans ajouter de guillemets."
+1,Variables et types,Débutant,Expliquer,Français,Quelle est la différence entre un entier et une chaîne de caractères en Python ?,"Expliquer int et str, illustrer avec 3 et '3', et distinguer addition numérique et concaténation.",v2,"Exercice : les types de données en Python
+
+En Python, un entier et une chaîne de caractères sont deux types de données très différents.
+
+Un entier est un nombre entier, c'est-à-dire un nombre sans décalage, comme 1, 2, 3, etc. Les entiers sont de type `int` en Python.
+
+Une chaîne de caractères, quant à elle, est un ensemble de caractères, comme ""hello"", ""Bonjour"", etc. Les chaînes de caractères sont de type `str` en Python.
+
+Voici quelques différences clés entre les entiers et les chaînes de caractères en Python :
+
+*   Les entiers sont numériques, tandis que les chaînes de caractères sont constituées de caractères.
+*   Les entiers peuvent être utilisés dans des opérations arithmétiques, tandis que les chaînes de caractères ne peuvent être utilisées que pour des opérations de concaténation ou de recherche de caractères spécifiques.
+*   Les entiers sont généralement plus rapides et plus efficaces que les chaînes de caractères en raison de leur nature numérique.
+
+En résumé, les entiers et les chaînes de caractères sont des types de données très différents en Python, avec des propriétés et des comportements distincts.",evaluation_error,,,,,,,,,,,,,"Évaluation échouée après 2 tentative(s) : Citation absente de la réponse pour l'attendu 'accuracy' : 'La réponse est exacte et complète.'. Copiez un extrait exact, sans ajouter de guillemets."
+2,Variables et types,Débutant,Donner un exemple,Français,Montre comment déclarer une variable contenant le prénom d'une personne et afficher un message de bienvenue.,"Fournir un exemple Python valide avec une variable de type chaîne et print, puis expliquer brièvement le résultat.",v1,"Exercice : déclarer une variable et afficher un message de bienvenue
+
+Pour commencer, nous allons déclarer une variable `nom` qui contiendra le prénom d'une personne. On peut utiliser la fonction `input()` pour saisir le nom de la personne.
+
+```python
+# Déclarer une variable pour stocker le prénom
+nom = input(""Saisissez votre prénom : "")
+
+# Afficher un message de bienvenue
+print(""Bienvenue"", nom, ""!"")
+```
+
+Dans cet exemple, nous utilisons la fonction `input()` pour saisir le nom de la personne et le stocker dans la variable `nom`. Ensuite, nous utilisons la fonction `print()` pour afficher un message de bienvenue qui inclut le prénom de la personne.
+
+Lorsque vous exécutez ce code, vous serez invité à saisir votre prénom. Une fois que vous avez saisi votre prénom, le code affichera un message de bienvenue qui inclut votre prénom.",evaluation_error,,,,,,,,,,,,,"Évaluation échouée après 2 tentative(s) : Citation absente de la réponse pour l'attendu 'Fournir un exemple Python valide avec une variable de type chaîne et' : ''. Copiez un extrait exact, sans ajouter de guillemets."
+2,Variables et types,Débutant,Donner un exemple,Français,Montre comment déclarer une variable contenant le prénom d'une personne et afficher un message de bienvenue.,"Fournir un exemple Python valide avec une variable de type chaîne et print, puis expliquer brièvement le résultat.",v2,"Exercice : déclarer une variable et afficher un message de bienvenue
+
+Pour commencer, nous devons déclarer une variable qui contiendra le prénom de la personne. Nous pouvons utiliser la fonction `input()` pour saisir le prénom de l'utilisateur. Voici comment faire :
+
+```python
+# Déclarer une variable pour le prénom
+prenom = input(""Saisissez votre prénom : "")
+
+# Afficher un message de bienvenue
+print(""Bienvenue, "" + prenom + "" !"")
+```
+
+Dans cet exemple, nous utilisons la fonction `input()` pour saisir le prénom de l'utilisateur. Le prénom est stocké dans la variable `prenom`. Ensuite, nous utilisons la fonction `print()` pour afficher un message de bienvenue qui inclut le prénom de la personne.
+
+Lorsque vous exécutez ce code, vous serez invité à saisir votre prénom. Une fois que vous avez saisi votre prénom, le code affichera un message de bienvenue qui inclut votre prénom.",evaluation_error,,,,,,,,,,,,,"Évaluation échouée après 2 tentative(s) : Citation absente de la réponse pour l'attendu 'expliquer brièvement le résultat' : ""L'explication est claire et concise."". Copiez un extrait exact, sans ajouter de guillemets."

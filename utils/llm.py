@@ -3,6 +3,18 @@ import requests
 from config.settings import OLLAMA_HOST, OLLAMA_MODEL, OLLAMA_TIMEOUT, HISTORY_TURNS
 
 
+class OllamaTimeoutError(ValueError):
+    """Erreur identifiable par l'évaluation, avec le délai effectivement appliqué."""
+
+    kind = "timeout"
+
+    def __init__(self, model, timeout, phase):
+        self.timeout = timeout
+        self.phase = phase
+        super().__init__(f"Timeout Ollama ({phase}, modèle {model}, délai d'attente {timeout:g} s). "
+                         "Le service n'a pas répondu dans le délai configuré.")
+
+
 def build_messages(system, history, question):
     messages = [{"role": "system", "content": system}]
     messages += history[-2 * HISTORY_TURNS:]
@@ -14,28 +26,44 @@ def build_messages(system, history, question):
     return messages
 
 
-def ask_ollama(messages):
+def ask_ollama(messages, *, model=None, temperature=0.2, max_tokens=500, response_format=None,
+               timeout=None, response_info=None):
+    # Les valeurs par défaut conservent la génération actuelle du tuteur.
+    selected_model = model or OLLAMA_MODEL
+    selected_timeout = OLLAMA_TIMEOUT if timeout is None else float(timeout)
+    if selected_timeout <= 0:
+        raise ValueError("Le timeout Ollama doit être positif.")
+    payload = {"model": selected_model, "messages": messages, "stream": False,
+               "options": {"temperature": temperature, "num_ctx": 4096, "num_predict": max_tokens}}
+    if response_format is not None:
+        payload["format"] = response_format
     try:
         # Ollama est local : ne pas envoyer la requête au proxy du système.
         with requests.Session() as session:
             session.trust_env = False
             response = session.post(
                 OLLAMA_HOST + "/api/chat",
-                json={"model": OLLAMA_MODEL, "messages": messages, "stream": False,
-                      "options": {"temperature": 0.2, "num_ctx": 4096, "num_predict": 500}},
-                timeout=OLLAMA_TIMEOUT,
+                json=payload,
+                timeout=selected_timeout,
             )
         if response.status_code == 404:
-            raise ValueError(f"Modèle absent. Lancez : ollama pull {OLLAMA_MODEL}")
+            raise ValueError(f"Modèle absent. Lancez : ollama pull {selected_model}")
         if response.status_code == 429:
             raise ValueError("Trop de requêtes. Patientez et réessayez.")
         response.raise_for_status()
-        content = response.json()["message"]["content"]
+        data = response.json()
+        if response_info is not None:
+            # Métriques Ollama facultatives : aucun changement du retour texte habituel.
+            response_info.update({key: data[key] for key in (
+                "total_duration", "load_duration", "prompt_eval_count", "prompt_eval_duration",
+                "eval_count", "eval_duration", "done_reason") if key in data})
+        content = data["message"]["content"]
         if not isinstance(content, str) or not content.strip():
             raise ValueError("Le modèle n'a pas donné de réponse.")
         return content.strip()
     except requests.Timeout as exc:
-            raise ValueError("Le délai est dépassé. Réessayez avec une question plus courte.") from exc
+        phase = "connexion" if isinstance(exc, requests.ConnectTimeout) else "lecture"
+        raise OllamaTimeoutError(selected_model, selected_timeout, phase) from exc
     except requests.ConnectionError as exc:
             raise ValueError("Connexion impossible. Vérifiez qu'Ollama est lancé avec ollama serve.") from exc
     except requests.HTTPError as exc:

@@ -88,19 +88,50 @@ Pour vous approprier le projet : reformulez les instructions du tuteur, ajoutez 
 questions et vérifiez les réponses avec des exemples Python que vous comprenez. Préparez
 une démonstration où chacun explique les parties qu'il a étudiées ou modifiées.
 
-## Tests et comparaison des prompts
+## Évaluation hybride V1/V2
+
+Le dossier [evaluation](evaluation/README.md) contient le protocole complet et les commandes.
+
+Le flux est : deux générations indépendantes avec les prompts existants, contrôles Python,
+puis **un seul appel au juge par question**. Le juge note séparément les réponses disponibles.
+Aucune citation exacte n'est exigée. Les contrôles de format, mode, syntaxe et attendus
+complètent le jugement ; ils ne prouvent pas la justesse d'une réponse par mots-clés.
+
+Exactement cinq critères /5 : **Exactitude, Clarté, Pertinence, Cohérence et Prudence**.
+Les clés sont `accuracy`, `clarity`, `relevance`, `coherence`, `prudence`.
+Le barème reste 0 Très insuffisant, 1 Insuffisant, 2 Faible, 3 Acceptable, 4 Bon, 5 Excellent.
+Chaque note possède une justification ; Python valide les cinq notes et calcule le total /25,
+les différences par critère, les moyennes et les comparaisons. Les échecs n'ont pas de notes.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m evaluation.run --limit 2
+.\.venv\Scripts\python.exe -m evaluation.run --question-id 1
+.\.venv\Scripts\python.exe -m evaluation.run --retry-failed
+.\.venv\Scripts\python.exe -m evaluation.run --show-results
 ```
 
-Pour les 15 questions, enlever `--limit 2`. Il y aura 30 réponses, une pour chaque variante
-de prompt et chaque question. Cela peut prendre du temps sur cette machine.
-Le script écrit les réponses réelles et une grille CSV à remplir dans `evaluation/runs/`.
-Les critères de notation sont dans `evaluation/resultat.md`. Les essais de l'ancienne
-version sont conservés, mais ne mesurent pas les prompts simplifiés actuels.
+Pour toute la campagne : `python -m evaluation.run`. Les résultats vont dans
+`evaluation/results/results.json` et `evaluation/results/results.csv` (une ligne par question).
+Pour un autre fichier : `--output evaluation/results/essai2.json`.
+Les réponses réussies sont conservées lors d'une reprise ; `--retry-failed` relance uniquement
+les jugements échoués/interrompus, sans nouvelle génération.
+L'évaluation peut être lancée sans React ni FastAPI ; Ollama doit être démarré.
+
+Le juge garde un délai configurable de 240 s, une température de 0 et deux tentatives par défaut.
+Son budget de 900 tokens couvre deux profils dans un seul appel (auparavant 2 × 600 tokens).
+Le tuteur conserve ses paramètres de génération et ses prompts V1/V2.
+
+`automatic_checks.py` réalise les contrôles, `evaluator.py` le jugement,
+`comparison.py` les comparaisons et `run.py` l'orchestration.
+L'ancien `comparaison.py` est remplacé. Les anciennes campagnes sont archivées dans
+`evaluation/history/pre_hybrid_20261210/` ; les anciens diagnostics de `evaluation/runs/`
+sont conservés. Ces résultats historiques ne sont pas convertis vers la nouvelle méthode.
+
+Les notes du juge restent indicatives. Les profils contradictoires, petits effectifs et
+campagnes incomplètes ne permettent pas de conclure à une supériorité générale.
+Vérifier humainement un échantillon, surtout si le même modèle produit et évalue les réponses.
 
 ## Limites et travail restant pour le rendu
 
@@ -109,6 +140,6 @@ exécuté par l'application. Les réponses doivent être vérifiées ; ne saisir
 sensible. L'application est prévue pour fonctionner localement et ne demande aucune clé API.
 Le téléchargement du modèle nécessite Internet ; la génération se fait ensuite dans Ollama.
 
-Le binôme doit encore réaliser et commenter la comparaison complète, puis préparer
+Le binôme doit encore exécuter et commenter la comparaison complète, puis préparer
 le rapport et les diapositives demandés dans la fiche. Les tests techniques ne remplacent
 pas l'évaluation pédagogique.

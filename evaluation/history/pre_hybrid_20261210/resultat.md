@@ -1,5 +1,11 @@
 # Évaluation expérimentale
 
+> **Archive du protocole manuel initial.** Le texte ci-dessous décrit les anciens
+> essais et leur grille sur 10. Le protocole actuel utilise `evaluation/evaluator.py`,
+> une notation automatique sur 25 et les fichiers `results.json` / `results.csv`.
+> Voir la section « Tests et comparaison des prompts » du README. Les observations
+> historiques ci-dessous ne constituent pas les résultats de la nouvelle campagne.
+
 Ce fichier décrit le protocole. Aucune réponse ni note n'est inventée : les sorties réellement
 observées sont produites par `python -m evaluation.run` dans `evaluation/runs/`.
 

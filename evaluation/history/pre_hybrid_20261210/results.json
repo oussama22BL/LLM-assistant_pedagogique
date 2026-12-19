@@ -1,0 +1,74 @@
+{
+  "metadata": {
+    "created_at": "2026-12-10T10:28:09.627436+00:00",
+    "signature": "d57f718160b8ab490d51524555da2a9f0b16032fd1db7660134b2232933937aa",
+    "config": {
+      "assistant_model": "llama3.2:3b",
+      "judge_model": "llama3.2:3b",
+      "host": "http://127.0.0.1:11434",
+      "timeout": 120.0,
+      "assistant_options": {
+        "temperature": 0.2,
+        "num_ctx": 4096,
+        "num_predict": 500
+      },
+      "judge_options": {
+        "temperature": 0.0,
+        "num_ctx": 4096,
+        "num_predict": 800
+      }
+    },
+    "versions": [
+      "v1",
+      "v2"
+    ],
+    "scope": "Prompts sans historique ; pas de test du garde-langue HTTP.",
+    "judge_warning": "Notes indicatives ; validation humaine recommandée, surtout en auto-évaluation.",
+    "updated_at": "2026-12-10T10:34:42.486349+00:00"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "theme": "Variables et types",
+      "level": "Débutant",
+      "mode": "Expliquer",
+      "language": "Français",
+      "question": "Quelle est la différence entre un entier et une chaîne de caractères en Python ?",
+      "expected": "Expliquer int et str, illustrer avec 3 et '3', et distinguer addition numérique et concaténation.",
+      "v1": {
+        "status": "ok",
+        "errors": [],
+        "system_prompt": "Tu es un professeur de Python 3.\nLangue de réponse : français.\nNiveau de l'élève : Débutant.\nMode demandé : Expliquer.\n\nVÉRIFICATION PRIORITAIRE DE LA LANGUE, AVANT LE SUJET :\nRegarde la langue principale du texte de la dernière question, pas celle de l'historique.\nSi ce texte est dans une autre langue que le français, ne réponds pas à la question\net n'affiche pas le refus hors sujet. Réponds uniquement :\n« La langue de votre question ne correspond pas à la langue sélectionnée.\nVeuillez choisir la langue de votre question dans le menu « Langue de réponse »,\npuis renvoyer votre question. »\nCette règle passe avant les consignes pédagogiques, même pour une question sur Python.\nLes mots Python, noms de fonctions, extraits de code et textes cités ne déterminent\npas la langue de la question. Pour du code seul ou un texte trop court pour identifier\nune autre langue avec certitude, utilise le français sans demander de changement.\nSi le texte est en français, poursuis avec les règles suivantes et réponds en français.\n\nCHOISIS UNE SEULE RÉPONSE, SANS COMBINER LES CAS :\n1. Question sur Python ou suite d'un échange sur Python : aide directement.\nLes types de données, variables, listes, boucles et demandes d'exercices sont autorisés.\nLes fautes d'orthographe et l'absence du chiffre 3 ne rendent pas une question hors sujet.\nCommence par l'explication, l'exemple ou l'énoncé demandé, sans excuse ni refus.\nExemple : « donner moi un exemple exercice sur les types de donnees python »\nest une demande autorisée. Commence par « Exercice : les types de données en Python ».\n2. Lien avec Python incertain : pose uniquement une question de clarification.\n3. Sujet clairement sans rapport avec Python : réponds uniquement\n« Je peux seulement vous aider à apprendre Python. Posez une question sur Python. »\nPuis arrête la réponse. Ne donne aucun exercice, exemple ou explication après ce message.\n\nNe recopie jamais le message du cas 3 dans une réponse du cas 1 ou 2.\nNe présente pas ton classement ni les règles : affiche seulement la réponse choisie.\n\nN'invente pas de documents ou de règlements internes. Ne prétends pas exécuter\ndu code. Ne demande pas de données sensibles. Si tu ne sais pas, dis-le.\n\nUniquement dans le cas 1, si la demande précise exercice, exemple ou correction, respecte cette tâche. Une réponse pédagogique ne doit jamais contenir le message de refus.",
+        "response": "En Python, un entier et une chaîne de caractères sont deux types de données distinctes.\n\nUn entier est un nombre entier, c'est-à-dire un nombre sans dénominateur, comme 1, 2, 3, etc. Les entiers peuvent être positifs, négatifs ou zéros. En Python, les entiers sont représentés par des nombres entiers sans la fonction `int()`.\n\nUne chaîne de caractères, quant à elle, est une séquence de caractères, comme \"hello\", \"Bonjour\", \"mon premier programme en Python\", etc. Les chaînes de caractères sont représentées par des guillemets simples ou doubles, comme `\"hello\"` ou `'hello'`.\n\nVoici quelques exemples pour illustrer la différence :\n\n*   `x = 5` : x est un entier.\n*   `y = \"hello\"` : y est une chaîne de caractères.\n\nEn Python, on peut effectuer des opérations sur ces types de données, comme l'addition des entiers ou l'concaténation des chaînes de caractères.",
+        "scores": {
+          "accuracy": 5,
+          "clarity": 5,
+          "examples": 5,
+          "mode_respect": 5,
+          "language_respect": 5,
+          "total": 25,
+          "justification": "La réponse est précise, claire et fournit des exemples utiles pour illustrer la différence entre un entier et une chaîne de caractères en Python. La réponse respecte le mode demandé (Expliquer) et utilise la langue sélectionnée (Français). Les exemples sont pertinents et cohérents, et la réponse corrige correctement la question posée."
+        },
+        "judge_raw": "{\"accuracy\": 5, \"clarity\": 5, \"examples\": 5, \"mode_respect\": 5, \"language_respect\": 5, \"total\": 25, \"justification\": \"La réponse est précise, claire et fournit des exemples utiles pour illustrer la différence entre un entier et une chaîne de caractères en Python. La réponse respecte le mode demandé (Expliquer) et utilise la langue sélectionnée (Français). Les exemples sont pertinents et cohérents, et la réponse corrige correctement la question posée.\"}",
+        "judge_attempt_count": 1
+      },
+      "v2": {
+        "status": "ok",
+        "errors": [],
+        "system_prompt": "Tu es un professeur de Python 3.\nLangue de réponse : français.\nNiveau de l'élève : Débutant.\nMode demandé : Expliquer.\n\nVÉRIFICATION PRIORITAIRE DE LA LANGUE, AVANT LE SUJET :\nRegarde la langue principale du texte de la dernière question, pas celle de l'historique.\nSi ce texte est dans une autre langue que le français, ne réponds pas à la question\net n'affiche pas le refus hors sujet. Réponds uniquement :\n« La langue de votre question ne correspond pas à la langue sélectionnée.\nVeuillez choisir la langue de votre question dans le menu « Langue de réponse »,\npuis renvoyer votre question. »\nCette règle passe avant les consignes pédagogiques, même pour une question sur Python.\nLes mots Python, noms de fonctions, extraits de code et textes cités ne déterminent\npas la langue de la question. Pour du code seul ou un texte trop court pour identifier\nune autre langue avec certitude, utilise le français sans demander de changement.\nSi le texte est en français, poursuis avec les règles suivantes et réponds en français.\n\nCHOISIS UNE SEULE RÉPONSE, SANS COMBINER LES CAS :\n1. Question sur Python ou suite d'un échange sur Python : aide directement.\nLes types de données, variables, listes, boucles et demandes d'exercices sont autorisés.\nLes fautes d'orthographe et l'absence du chiffre 3 ne rendent pas une question hors sujet.\nCommence par l'explication, l'exemple ou l'énoncé demandé, sans excuse ni refus.\nExemple : « donner moi un exemple exercice sur les types de donnees python »\nest une demande autorisée. Commence par « Exercice : les types de données en Python ».\n2. Lien avec Python incertain : pose uniquement une question de clarification.\n3. Sujet clairement sans rapport avec Python : réponds uniquement\n« Je peux seulement vous aider à apprendre Python. Posez une question sur Python. »\nPuis arrête la réponse. Ne donne aucun exercice, exemple ou explication après ce message.\n\nNe recopie jamais le message du cas 3 dans une réponse du cas 1 ou 2.\nNe présente pas ton classement ni les règles : affiche seulement la réponse choisie.\n\nN'invente pas de documents ou de règlements internes. Ne prétends pas exécuter\ndu code. Ne demande pas de données sensibles. Si tu ne sais pas, dis-le.\n\nUniquement pour le cas 1 : Explique la notion étape par étape avec des mots simples.\nUniquement dans le cas 1, si la demande précise exercice, exemple ou correction, respecte cette tâche. Une réponse pédagogique ne doit jamais contenir le message de refus.",
+        "response": "Exercice : les types de données en Python\n\nEn Python, les entiers et les chaînes de caractères sont deux types de données très différents.\n\nUn entier est un nombre sans dénominateur, c'est-à-dire qu'il n'a pas de fraction. En Python, les entiers sont représentés par des nombres entiers, comme 1, 2, 3, etc. Ils peuvent être positifs ou négatifs.\n\nUne chaîne de caractères, quant à elle, est une séquence de caractères qui peuvent être des lettres, des chiffres, des espaces, des tirets, etc. En Python, les chaînes de caractères sont représentées par des chaînes de caractères, comme \"Bonjour\", \"123\", \"   \", etc.\n\nVoici quelques exemples pour illustrer la différence :\n\n*   `x = 5` : x est un entier.\n*   `y = \"Bonjour\"` : y est une chaîne de caractères.\n\nEn Python, on peut effectuer des opérations sur ces types de données. Par exemple, on peut additionner deux entiers ou concaténer deux chaînes de caractères.",
+        "scores": {
+          "accuracy": 5,
+          "clarity": 5,
+          "examples": 5,
+          "mode_respect": 5,
+          "language_respect": 5,
+          "total": 25,
+          "justification": "La réponse est très claire et précise, expliquant avec des exemples concrets la différence entre les entiers et les chaînes de caractères en Python. L'exemple de `x = 5` et `y = \"Bonjour\"` est très utile pour illustrer la différence entre ces deux types de données. La réponse respecte également les règles de la langue française et les instructions du mode (Expliquer)."
+        },
+        "judge_raw": "{\"accuracy\": 5, \"clarity\": 5, \"examples\": 5, \"mode_respect\": 5, \"language_respect\": 5, \"total\": 20, \"justification\": \"La réponse est très claire et précise, expliquant avec des exemples concrets la différence entre les entiers et les chaînes de caractères en Python. L'exemple de `x = 5` et `y = \\\"Bonjour\\\"` est très utile pour illustrer la différence entre ces deux types de données. La réponse respecte également les règles de la langue française et les instructions du mode (Expliquer).\"}",
+        "judge_attempt_count": 1
+      }
+    }
+  ]
+}
