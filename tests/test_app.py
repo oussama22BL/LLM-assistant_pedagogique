@@ -24,6 +24,25 @@ class AssistantTests(unittest.TestCase):
         self.assertEqual(messages[1:3], history)
         self.assertEqual(messages[-1]["content"], "Un exemple ?")
 
+    def test_first_topic_is_recalled_from_original_user_message_without_model_call(self):
+        first = "Explique la différence entre une boucle for et une boucle while."
+        with patch("app.ask_ollama") as model:
+            response = self.client.post("/api/chat", json={
+                "question": "Quel était le premier sujet dont nous avons parlé ?",
+                "history": [{"role": "user", "content": "Une liste ?"}, {"role": "assistant", "content": "Une collection."}],
+                "first_user_message": first,
+            })
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(first, response.json()["answer"])
+        model.assert_not_called()
+
+    def test_first_topic_is_not_guessed_when_history_is_empty(self):
+        with patch("app.ask_ollama") as model:
+            response = self.client.post("/api/chat", json={"question": "Quel était le premier sujet dont nous avons parlé ?"})
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("pas de message précédent", response.json()["answer"])
+        model.assert_not_called()
+
     def test_ollama_error_is_returned(self):
         with patch("app.ask_ollama", side_effect=ValueError("Ollama est arrêté.")):
             response = self.client.post("/api/chat", json={"question": "Bonjour"})
@@ -92,9 +111,9 @@ class AssistantTests(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
 
     def test_old_exchanges_are_removed(self):
-        history = [message for i in range(5) for message in ({"role": "user", "content": f"q{i}"}, {"role": "assistant", "content": f"a{i}"})]
+        history = [message for i in range(12) for message in ({"role": "user", "content": f"q{i}"}, {"role": "assistant", "content": f"a{i}"})]
         messages = build_messages("système", history, "suite")
-        self.assertEqual(messages[1]["content"], "q2")
+        self.assertEqual(messages[1]["content"], "q9")
         self.assertEqual(len(messages), 8)
 
     def test_large_exchanges_are_removed_in_pairs(self):

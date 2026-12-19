@@ -5,6 +5,7 @@ export default function App() {
   // Ces états contiennent les informations affichées dans la page.
   const [question, setQuestion] = useState('');
   const [messages, setMessages] = useState([]);
+  const [firstUserMessage, setFirstUserMessage] = useState('');
   const [level, setLevel] = useState('Débutant');
   const [mode, setMode] = useState('Expliquer');
   const [version, setVersion] = useState('v2');
@@ -17,8 +18,11 @@ export default function App() {
     if (!question.trim() || loading) return;
 
     const text = question.trim();
-    const history = messages;
-    const newMessages = [...history, { role: 'user', content: text }];
+    const previousMessages = messages;
+    // Le fil complet est partagé entre les versions pour que les questions de rappel
+    // puissent s'appuyer sur les échanges précédents.
+    const history = previousMessages.map(({ role, content }) => ({ role, content }));
+    const newMessages = [...previousMessages, { role: 'user', content: text, version, language }];
     setMessages(newMessages);
     setQuestion('');
     setError('');
@@ -29,18 +33,19 @@ export default function App() {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: text, history, level, mode, version, language }),
+        body: JSON.stringify({ question: text, history, first_user_message: firstUserMessage || null, level, mode, version, language }),
         signal: AbortSignal.timeout(180000),
       });
       const data = await response.json();
       if (!response.ok) {
         throw new Error(typeof data.detail === 'string' ? data.detail : 'La question envoyée est invalide.');
       }
-      // Six messages correspondent à trois échanges utilisateur/assistant.
-      setMessages([...newMessages, { role: 'assistant', content: data.answer }].slice(-6));
+      // Six messages au total, utilisateur et assistant confondus.
+      setMessages([...newMessages, { role: 'assistant', content: data.answer, version, language }].slice(-6));
+      if (!firstUserMessage) setFirstUserMessage(text);
     } catch (err) {
       setError(err.name === 'TimeoutError' ? 'Le serveur met trop de temps à répondre.' : err instanceof TypeError ? 'Connexion impossible. Vérifiez que le serveur Python est lancé.' : err.message);
-      setMessages(history);
+      setMessages(previousMessages);
       setQuestion(text); // La question est conservée pour pouvoir réessayer.
     } finally {
       setLoading(false);
@@ -49,6 +54,7 @@ export default function App() {
 
   function resetConversation() {
     setMessages([]);
+    setFirstUserMessage('');
     setQuestion('');
     setError('');
   }
@@ -89,7 +95,7 @@ export default function App() {
         {messages.length === 0 && <p className="empty">Posez une question sur Python.<br />Exemple : Quelle est la différence entre une liste et un tuple ?</p>}
         {messages.map((message, index) => (
           <div key={index} className={`message ${message.role}`} dir="auto">
-            <strong>{message.role === 'user' ? 'Vous' : 'Assistant'}</strong>
+            <strong>{message.role === 'user' ? 'Vous' : `Assistant · ${message.version || version}`}</strong>
             {message.role === 'assistant'
               ? <ReactMarkdown disallowedElements={['img']}>{message.content}</ReactMarkdown>
               : <p className="user-text">{message.content}</p>}
@@ -107,7 +113,7 @@ export default function App() {
           <button type="button" className="secondary" onClick={resetConversation} disabled={loading}>Réinitialiser</button>
         </div>
       </form>
-      <p className="note">Historique limité aux 3 derniers échanges, effacé au rechargement. Aucun code n’est exécuté.</p>
+      <p className="note">Historique limité aux 6 derniers messages au total (vous et l’assistant), effacé au rechargement. Aucun code n’est exécuté.</p>
     </main>
   );
 }

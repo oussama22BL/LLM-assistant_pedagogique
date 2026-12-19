@@ -1,6 +1,18 @@
 """Préparer la conversation et envoyer une requête à Ollama."""
+import re
 import requests
-from config.settings import OLLAMA_HOST, OLLAMA_MODEL, OLLAMA_TIMEOUT, HISTORY_TURNS
+from config.settings import OLLAMA_HOST, OLLAMA_MODEL, OLLAMA_TIMEOUT, HISTORY_MESSAGES
+
+
+_EXERCISE_PREFIX = re.compile(r"^\s*(?:#{1,6}\s*)?(?:\*\*)?exercice\s*;\s*(?:\*\*)?\s*", re.IGNORECASE)
+
+
+def clean_answer(answer):
+    """Retirer le marqueur parasite parfois ajouté au début par le modèle."""
+    answer = answer.lstrip("\ufeff")
+    while _EXERCISE_PREFIX.match(answer):
+        answer = _EXERCISE_PREFIX.sub("", answer, count=1)
+    return answer.strip()
 
 
 class OllamaTimeoutError(ValueError):
@@ -17,7 +29,7 @@ class OllamaTimeoutError(ValueError):
 
 def build_messages(system, history, question):
     messages = [{"role": "system", "content": system}]
-    messages += history[-2 * HISTORY_TURNS:]
+    messages += history[-HISTORY_MESSAGES:]
     messages.append({"role": "user", "content": question})
 
     # Retirer les échanges les plus anciens si le texte devient trop long.
@@ -60,12 +72,15 @@ def ask_ollama(messages, *, model=None, temperature=0.2, max_tokens=500, respons
         content = data["message"]["content"]
         if not isinstance(content, str) or not content.strip():
             raise ValueError("Le modèle n'a pas donné de réponse.")
-        return content.strip()
+        content = clean_answer(content)
+        if not content:
+            raise ValueError("Le modèle n'a pas donné de réponse utilisable.")
+        return content
     except requests.Timeout as exc:
         phase = "connexion" if isinstance(exc, requests.ConnectTimeout) else "lecture"
         raise OllamaTimeoutError(selected_model, selected_timeout, phase) from exc
     except requests.ConnectionError as exc:
-            raise ValueError("Connexion impossible. Vérifiez qu'Ollama est lancé avec ollama serve.") from exc
+        raise ValueError("Connexion impossible. Vérifiez qu'Ollama est lancé avec ollama serve.") from exc
     except requests.HTTPError as exc:
         statut = exc.response.status_code
 

@@ -44,7 +44,7 @@ lancé et utiliser `npm run dev` dans `frontend`, puis ouvrir [le port 5173](htt
 | `frontend/src/style.css` | Donner des couleurs et disposer les éléments |
 | `app.py` | Recevoir les données sur `/api/chat` et renvoyer la réponse |
 | `config/prompt.py` | Choisir le fichier de prompt selon la langue de l'interface |
-| `config/prompt_fr.py` | Instructions et modes pédagogiques en français |
+| `config/prompt_fr.py` | Instructions et profils pédagogiques en français |
 | `config/prompt_en.py` | Instructions et modes pédagogiques en anglais |
 | `config/prompt_ar.py` | Instructions et modes pédagogiques en arabe |
 | `config/settings.py` | Lire les paramètres facultatifs du fichier `.env` |
@@ -71,6 +71,10 @@ Il n'y a pas de base de données, de compte utilisateur ou de sauvegarde des con
 L'application garde au maximum trois échanges. Le serveur retire aussi les échanges
 anciens si le texte est trop long. Les messages système et utilisateur restent séparés.
 La page indique les erreurs de connexion ou de délai et conserve la question pour réessayer.
+Les réponses v1 et v2 restent visibles et partagent le même historique pour que les questions
+de suivi puissent se référer aux deux profils. L'historique garde six messages au total
+(utilisateur et assistant confondus), soit au plus trois échanges complets. Il est effacé au
+rechargement et les plus anciens messages peuvent être retirés si le texte est trop long.
 
 ## Comprendre le code avant la présentation
 
@@ -78,8 +82,9 @@ La page indique les erreurs de connexion ou de délai et conserve la question po
 - `sendQuestion` envoie la question, l'historique, le niveau et le mode au serveur.
 - `Question` décrit les données acceptées par FastAPI ; `Literal` limite les choix possibles.
 - `build_system_prompt` choisit `prompt_fr.py`, `prompt_en.py` ou `prompt_ar.py`.
-  Chaque fichier contient sa fonction `build_prompt` et ses propres consignes.
-  v1 contient les règles générales, v2 ajoute une consigne pour le mode choisi.
+  Chaque fichier contient sa fonction `build_prompt` et les consignes du mode choisi.
+  v1 répond brièvement et directement ; v2 guide l'élève avec des étapes, un exemple ou une
+  correction selon le mode. Les deux profils partagent les mêmes règles de tâche.
 - `build_messages` place ces instructions en premier, puis les échanges précédents et la nouvelle question.
 - `ask_ollama` envoie ces messages au modèle et récupère le texte de sa réponse.
 - `try/except` en Python et `try/catch` en JavaScript permettent d'afficher les erreurs.
@@ -143,3 +148,7 @@ Le téléchargement du modèle nécessite Internet ; la génération se fait ens
 Le binôme doit encore exécuter et commenter la comparaison complète, puis préparer
 le rapport et les diapositives demandés dans la fiche. Les tests techniques ne remplacent
 pas l'évaluation pédagogique.
+
+
+ollama serve
+ollama run llama3.2:3b
